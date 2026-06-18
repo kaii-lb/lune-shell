@@ -1,4 +1,5 @@
 import "root:/config"
+import "root:/widgets"
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -34,7 +35,7 @@ Rectangle {
                 this.color = Appearance.colors.text
 
                 if (!notification) {
-                    return Qt.resolvedUrl("../assets/notifications_filled.svg")
+                    return Qt.resolvedUrl("../../assets/notifications_filled.svg")
                 }
 
                 if (notification.image) {
@@ -48,10 +49,10 @@ Rectangle {
                 if (notification.appIcon !== "") {
                     this.color = "transparent"
                     
-                    return Quickshell.iconPath(notification.appIcon, "../assets/notifications_filled.svg")
+                    return Quickshell.iconPath(notification.appIcon, "../../assets/notifications_filled.svg")
                 }
 
-                return Qt.resolvedUrl("../assets/notifications_filled.svg")
+                return Qt.resolvedUrl("../../assets/notifications_filled.svg")
             }
         }
         
@@ -63,6 +64,7 @@ Rectangle {
                 text: root.notification?.summary ?? ""
                 font.bold: true
                 font.pointSize: 13
+                font.family: Appearance.fontFamily
                 color: Appearance.colors.text
                 Layout.fillWidth: true
                 elide: Text.ElideRight
@@ -77,6 +79,7 @@ Rectangle {
                 linkColor: Appearance.colors.primary
 
                 font.pointSize: 12
+                font.family: Appearance.fontFamily
                 Layout.fillWidth: true
                 visible: text !== ""
 
@@ -90,8 +93,10 @@ Rectangle {
                 }
             }
 
-            NotificationInlineReply {
+            InlineTextInput {
                 visible: notification?.hasInlineReply ?? false
+                Layout.topMargin: 8
+                Layout.bottomMargin: 8
 
                 placeholder: notification?.hints["x-kde-reply-placeholder-text"] ?? "Quick reply"
                 sendReply: function(reply) {
@@ -102,6 +107,8 @@ Rectangle {
             RowLayout {
                 spacing: 4
                 visible: root.notification?.actions.length ?? 0 > 0
+                Layout.topMargin: 8
+                Layout.bottomMargin: 8
 
                 Repeater {
                     model: root.notification?.actions ?? []
@@ -144,7 +151,7 @@ Rectangle {
         }
         
         IconImage {
-            source: Qt.resolvedUrl("/home/kaii/.config/quickshell/assets/close.svg")
+            source: Qt.resolvedUrl("../../assets/close.svg")
             implicitSize: 24
             anchors.centerIn: parent
         }

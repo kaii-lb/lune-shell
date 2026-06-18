@@ -10,7 +10,9 @@ Rectangle {
     required property string placeholder
     required property var sendReply
 
-    height: 40
+    property string text
+
+    implicitHeight: 40
     Layout.fillWidth: true
     radius: Appearance.radii.large
 
@@ -22,6 +24,7 @@ Rectangle {
         
         color: Appearance.colors.text
         font.pointSize: 11
+        font.family: Appearance.fontFamily
         verticalAlignment: Text.AlignVCenter
         
         clip: true
@@ -46,6 +49,10 @@ Rectangle {
             verticalAlignment: Text.AlignVCenter
             
             visible: replyInput.text.length === 0
+
+            onTextChanged: function(newText) {
+                root.text = newText
+            }
         }
     }
 }

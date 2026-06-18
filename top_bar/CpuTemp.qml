@@ -20,7 +20,7 @@ Rectangle {
 
         IconImage {
             implicitSize: Appearance.sizes.icon
-            source: Qt.resolvedUrl("/home/kaii/.config/quickshell/assets/temp.svg")
+            source: Qt.resolvedUrl("../assets/temp.svg")
         }
 
         Rectangle {
@@ -38,8 +38,14 @@ Rectangle {
 
                 font.bold: true
                 font.pixelSize: Appearance.sizes.barFontSize
+                font.family: Appearance.fontFamily
 
                 text: CpuTempState.temperature
+
+                height: cpuTempRow.height
+
+                verticalAlignment: Text.AlignVCenter
+                horizontalAlignment: Text.AlignHCenter
             }
         }
 
@@ -53,8 +59,9 @@ Rectangle {
 
                 font.bold: true
                 font.pixelSize: Appearance.sizes.barFontSize
+                font.family: Appearance.fontFamily
 
-                anchors.centerIn: parent
+                height: cpuTempRow.height
             }
         }
     }

@@ -47,6 +47,7 @@ Rectangle {
 
                     font.bold: true
                     font.pixelSize: Appearance.sizes.barFontSize
+                    font.family: Appearance.fontFamily
 
                     leftPadding: 4
                     rightPadding: 4

@@ -16,7 +16,7 @@ Singleton {
     }
 
     readonly property string iconPath: {
-        var percentage = Math.round((device.percentage * 100 + 5) / 12.5);
+        var percentage = Math.max(1, Math.round((device.percentage * 100 + 5) / 12.5));
 
         return "../assets/battery-" + percentage + ".svg";
     }

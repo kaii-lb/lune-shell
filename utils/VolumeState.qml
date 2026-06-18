@@ -14,20 +14,20 @@ Singleton {
     readonly property PwNode sink: Pipewire.defaultAudioSink
     readonly property PwNode source: Pipewire.defaultAudioSource
 
-    readonly property int volume: (sink.audio.volume * 100) ?? 0
-    readonly property bool micMuted: source.audio?.muted ?? true
+    readonly property int volume: (sink?.audio?.volume ?? 0) * 100
+    readonly property bool micMuted: source?.audio?.muted ?? true
 
     readonly property string iconPath: {
-        var icon = "/home/kaii/.config/quickshell/assets/volume_mute.svg"
+        var icon = "../assets/volume_mute.svg"
         
         if (root.volume == 0) {
-            icon = "/home/kaii/.config/quickshell/assets/volume_mute.svg"
+            icon = "../assets/volume_mute.svg"
         } else if (root.volume < 33) {
-            icon = "/home/kaii/.config/quickshell/assets/volume_low.svg"
+            icon = "../assets/volume_low.svg"
         } else if (root.volume < 67) {
-            icon = "/home/kaii/.config/quickshell/assets/volume_mid.svg"
+            icon = "../assets/volume_mid.svg"
         } else {
-            icon = "/home/kaii/.config/quickshell/assets/volume_high.svg"
+            icon = "../assets/volume_high.svg"
         }
 
         return icon

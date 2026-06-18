@@ -10,7 +10,9 @@ pragma ComponentBehavior: Bound
 
 Singleton {
     id: root
-    readonly property bool isPowered: Bluetooth.defaultAdapter?.enabled ?? false
+
+    readonly property BluetoothAdapter defaultAdapter: Bluetooth.defaultAdapter
+    readonly property bool isPowered: defaultAdapter?.enabled ?? false
     
     readonly property var connectedDevice: {    
         if (Bluetooth.devices.values.length === 0) return null;
@@ -26,12 +28,12 @@ Singleton {
 
     readonly property string iconPath: {
         if (!isPowered) {
-            return "/home/kaii/.config/quickshell/assets/bluetooth_off.svg";
+            return "../assets/bluetooth_off.svg";
         }
         if (connectedDevice !== null) {
-            return "/home/kaii/.config/quickshell/assets/bluetooth_connected.svg";
+            return "../assets/bluetooth_connected.svg";
         }
-        return "/home/kaii/.config/quickshell/assets/bluetooth_on.svg";
+        return "../assets/bluetooth_on.svg";
     }
 
     readonly property string summary: {
@@ -50,8 +52,8 @@ Singleton {
     }
 
     function togglePower() {
-        if (Bluetooth.defaultAdapter) {
-            Bluetooth.defaultAdapter.enabled = !Bluetooth.defaultAdapter.enabled
+        if (defaultAdapter) {
+            defaultAdapter.enabled = !defaultAdapter.enabled
         }
     }
 

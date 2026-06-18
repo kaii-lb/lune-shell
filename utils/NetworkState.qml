@@ -1,4 +1,5 @@
 import "root:/config"
+import "root:/widgets/network"
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -32,26 +33,38 @@ Singleton {
         let network = getActiveNetwork();
 
         if (!wifiEnabled && !BluetoothState.isPowered) {
-            return "/home/kaii/.config/quickshell/assets/flight.svg";
+            return "../assets/flight.svg";
         }
 
         if (network == null && !wifiEnabled) {
-            return "/home/kaii/.config/quickshell/assets/wifi_off.svg";
+            return "../assets/wifi_off.svg";
         }
 
         if (network == null) {
-            return "/home/kaii/.config/quickshell/assets/wifi_not_connected.svg"
+            return "../assets/wifi_not_connected.svg"
         }
 
         if (network.device.type == DeviceType.Wired) {
-            return "/home/kaii/.config/quickshell/assets/ethernet.svg";
+            return "../assets/ethernet.svg";
         }
 
         if (network.connected) {
-            return "/home/kaii/.config/quickshell/assets/wifi_connected.svg";
+            return "../assets/wifi_connected.svg";
         }
 
-        return "/home/kaii/.config/quickshell/assets/wifi_off.svg"
+        return "../assets/wifi_off.svg"
+    }
+    
+    readonly property WifiDevice wifiDevice: {
+        for (var i = 0; i < Networking.devices.values.length ?? 0; i++) {
+            var device = Networking.devices.values[i]
+
+            if (device.type == DeviceType.Wifi) {
+                return device as WifiDevice
+            }
+        }
+
+        return null
     }
 
     function togglePower() {

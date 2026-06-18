@@ -8,7 +8,7 @@ import "root:/config"
 Button {
     id: powerButton
 
-    icon.source: "/home/kaii/.config/quickshell/assets/power.svg"
+    icon.source: "../assets/power.svg"
     icon.color: Appearance.colors.primaryText
     icon.width: 25
     icon.height: 25

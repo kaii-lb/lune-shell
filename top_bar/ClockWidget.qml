@@ -10,12 +10,18 @@ Rectangle {
     height: Appearance.sizes.height
 
     Text {
-        anchors.centerIn: parent
         id: clock
         color: Appearance.colors.text
 
         font.bold: true
         font.pixelSize: Appearance.sizes.barFontSize
+        font.family: Appearance.fontFamily
+
+        anchors.centerIn: parent
+        anchors.fill: parent
+
+        verticalAlignment: Text.AlignVCenter
+        horizontalAlignment: Text.AlignHCenter
 
         Process {
             id: dateProc
@@ -29,7 +35,7 @@ Rectangle {
         }
 
         Timer {
-            interval: 1000
+            interval: 5000
             running: true
             repeat: true
             onTriggered: dateProc.running = true

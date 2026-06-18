@@ -3,6 +3,7 @@
 import "root:/config"
 import "root:/osds"
 import "root:/widgets"
+import "root:/widgets/notifications"
 import Quickshell
 import QtQuick
 import QtQuick.Layouts
@@ -46,8 +47,8 @@ Scope {
 						}
 					}
 
-					if (activePlayer == null && Mpris.players.values.length != 0) {
-						activePlayer = Mpris.players.values[0];
+					if (quicksettingsMenu.activePlayer == null && Mpris.players.values.length != 0) {
+						quicksettingsMenu.activePlayer = Mpris.players.values[0];
 					}
 				}
 			}

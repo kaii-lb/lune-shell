@@ -56,33 +56,27 @@ WrapperRectangle {
 
                         Text {
                             id: titleText
-                            text: activePlayer.trackTitle.length > 24 ? activePlayer.trackTitle.substring(0, 24) + "..." : activePlayer.trackTitle
+                            text: activePlayer.trackTitle.length > 16 ? activePlayer.trackTitle.substring(0, 16) + "..." : activePlayer.trackTitle
                             color: Appearance.colors.text
 
                             font.pointSize: 14
                             font.weight: Font.Bold
+                            font.family: Appearance.fontFamily
 
                             Layout.fillWidth: true
                             elide: Text.ElideRight
                         }
 
                         Text {
-                            text: activePlayer.trackArtist.length > 24 ? activePlayer.trackArtist.substring(0, 24) + "..." : activePlayer.trackArtist
+                            text: activePlayer.trackArtist.length > 16 ? activePlayer.trackArtist.substring(0, 16) + "..." : activePlayer.trackArtist
                             color: Appearance.colors.textDim
                             
                             font.pointSize: 11
+                            font.family: Appearance.fontFamily
                             Layout.fillWidth: true
                             elide: Text.ElideRight
                         }
                     }
-                }
-
-                MouseArea {
-                    cursorShape: activePlayer.canRaise ? Qt.PointingHandCursor : Qt.ArrowCursor
-                    acceptedButtons: activePlayer.canRaise ? Qt.LeftButton : Qt.NoButton
-                    anchors.fill: mediaPlayerTitle
-
-                    onClicked: activePlayer.raise()
                 }
 
                 WrapperRectangle {
@@ -101,7 +95,17 @@ WrapperRectangle {
                         
                         font.pointSize: 10.5
                         font.weight: Font.Bold
+                        font.family: Appearance.fontFamily
                         horizontalAlignment: Text.AlignRight
+
+                        MouseArea {
+                            cursorShape: activePlayer.canRaise ? Qt.PointingHandCursor : Qt.ArrowCursor
+                            acceptedButtons: activePlayer.canRaise ? Qt.LeftButton : Qt.NoButton
+                            
+                            anchors.fill: parent
+
+                            onClicked: activePlayer.raise()
+                        }
                     }
                 }
             }
@@ -134,6 +138,7 @@ WrapperRectangle {
                     }
                     color: Appearance.colors.textDim
                     font.pointSize: 11
+                    font.family: Appearance.fontFamily
 
                     Layout.minimumWidth: 50
                 }
@@ -208,6 +213,7 @@ WrapperRectangle {
                     color: Appearance.colors.textDim
                     horizontalAlignment: Text.AlignRight
                     font.pointSize: 11
+                    font.family: Appearance.fontFamily
 
                     Layout.minimumWidth: 50
                 }
@@ -222,7 +228,7 @@ WrapperRectangle {
 
                     Button {
                         id: skipBackButton
-                        icon.source: "/home/kaii/.config/quickshell/assets/skip_backwards.svg"
+                        icon.source: "../assets/skip_backwards.svg"
                         icon.color: Appearance.colors.primaryText
                         icon.width: 20
                         icon.height: 20
@@ -243,7 +249,7 @@ WrapperRectangle {
 
                     Button {
                         id: playPauseButton
-                        icon.source: activePlayer.isPlaying ? "/home/kaii/.config/quickshell/assets/pause.svg" : "/home/kaii/.config/quickshell/assets/play.svg"
+                        icon.source: activePlayer.isPlaying ? "../assets/pause.svg" : "../assets/play.svg"
                         icon.color: Appearance.colors.primaryText
                         icon.width: 20
                         icon.height: 20
@@ -264,7 +270,7 @@ WrapperRectangle {
 
                     Button {
                         id: skipForwardButton
-                        icon.source: "/home/kaii/.config/quickshell/assets/skip_forwards.svg"
+                        icon.source: "../assets/skip_forwards.svg"
                         icon.color: Appearance.colors.primaryText
                         icon.width: 20
                         icon.height: 20

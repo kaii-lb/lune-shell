@@ -23,6 +23,7 @@ Rectangle {
 
         font.bold: true
         font.pixelSize: Appearance.sizes.barFontSize - 1
+        font.family: Appearance.fontFamily
 
         anchors.centerIn: parent
 

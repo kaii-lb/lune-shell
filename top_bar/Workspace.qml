@@ -8,7 +8,7 @@ Item {
     id: workspaceRoot
 
     required property var modelData
-    property bool active: Hyprland.focusedMonitor.activeWorkspace ? Hyprland.focusedMonitor.activeWorkspace.id === workspaceRoot.modelData.id : false
+    property bool active: Hyprland.focusedMonitor?.activeWorkspace ? Hyprland.focusedMonitor.activeWorkspace.id === workspaceRoot.modelData.id : false
 
 	width: active ? Appearance.sizes.workspaceIndicatorSizeFocused : Appearance.sizes.workspaceIndicatorSizeUnfocused
     height: Appearance.sizes.workspaceIndicatorSizeUnfocused

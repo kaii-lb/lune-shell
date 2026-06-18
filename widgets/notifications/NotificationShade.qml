@@ -12,7 +12,7 @@ import QtQuick.Layouts
 Scope {
 	id: root
 
-    property bool showNotificationShade: true
+    property bool showNotificationShade: false
 
     ListModel {
         id: historyModel
@@ -197,16 +197,19 @@ Scope {
                         spacing: 8
                         anchors.fill: parent
 
-                        NotificationShadeHeader {
+                        ShadeHeader {
                             id: notificationShadeHeader
 
                             Layout.fillWidth: true
+
+                            title: "Notifications"
+                            alternateActionIcon: "../assets/clear_notifications.svg"
 
                             closeFunction: function() {
                                 root.showNotificationShade = false
                             }
 
-                            clearFunction: function() {
+                            alternateFunction: function() {
                                 popupModel.clear()
 
                                 while (historyModel.count > 0) {
@@ -218,12 +221,14 @@ Scope {
                         Text {
                             text: "Nothing Here"
                             color: Appearance.colors.text
-                            font.pointSize: 16
+                            font.pointSize: 14
+                            font.family: Appearance.fontFamily
                             visible: historyModel.count == 0
 
+                            verticalAlignment: Text.AlignVCenter
                             Layout.alignment: Qt.AlignCenter
                             Layout.fillHeight: true
-                            verticalAlignment: Text.AlignVCenter
+                            Layout.bottomMargin: notificationShadeHeader.height
                         }
 
                         ClippingRectangle {

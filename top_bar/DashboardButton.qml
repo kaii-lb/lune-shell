@@ -8,7 +8,7 @@ import "root:/config"
 Button {
     id: notificationButton
 
-    icon.source: "/home/kaii/.config/quickshell/assets/arch.svg"
+    icon.source: "../assets/arch.svg"
     icon.color: Appearance.colors.text
     icon.width: Appearance.sizes.height / 2
     icon.height: Appearance.sizes.height / 2

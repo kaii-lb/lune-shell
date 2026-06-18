@@ -10,14 +10,18 @@ Item {
     required property string source
     required property var color
     required property int size
+    
+    property real rotation: 0
 
     height: size
     width: size
 
-    ColorOverlay {
-        anchors.fill: image
-        source: image
-        color: root.color
+    Behavior on rotation {
+        NumberAnimation {
+            duration: 250
+            easing.type: Easing.OutBack
+            easing.amplitude: 1.4
+        }
     }
 
     IconImage {
@@ -26,5 +30,13 @@ Item {
         implicitSize: root.size
         smooth: true
         visible: false
+        rotation: root.rotation
+    }
+
+    ColorOverlay {
+        anchors.fill: image
+        source: image
+        color: root.color
+        rotation: image.rotation 
     }
 }

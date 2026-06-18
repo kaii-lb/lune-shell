@@ -33,6 +33,7 @@ WrapperRectangle {
             color: Appearance.colors.text
             font.pointSize: 16
             font.weight: Font.Bold
+            font.family: Appearance.fontFamily
             Layout.alignment: Qt.AlignLeft
             Layout.fillWidth: true
         }
@@ -56,7 +57,7 @@ WrapperRectangle {
             }
             
             IconImage {
-                source: Qt.resolvedUrl("/home/kaii/.config/quickshell/assets/close.svg")
+                source: Qt.resolvedUrl("../assets/close.svg")
                 implicitSize: 24
                 anchors.centerIn: parent
             }

@@ -7,10 +7,14 @@ import Quickshell.Widgets
 
 WrapperRectangle {
     id: root
-    required property var closeFunction
-    required property var clearFunction
 
-    implicitHeight: notificationShadeHeaderBar.implicitHeight
+    required property string title
+    required property string alternateActionIcon
+
+    required property var closeFunction
+    required property var alternateFunction
+
+    implicitHeight: shadeHeaderBar.implicitHeight
     color: "transparent"
     Layout.fillWidth: true
     Layout.alignment: Qt.AlignHCenter + Qt.AlignTop
@@ -19,21 +23,22 @@ WrapperRectangle {
     Layout.rightMargin: 20
 
     RowLayout {
-        id: notificationShadeHeaderBar
+        id: shadeHeaderBar
         spacing: 16
         Layout.fillWidth: true
 
         Text {
-            text: "Notifications"
+            text: title
             color: Appearance.colors.text
             font.pointSize: Appearance.sizes.barFontSize
             font.weight: Font.Bold
+            font.family: Appearance.fontFamily
             Layout.alignment: Qt.AlignLeft
             Layout.fillWidth: true
         }
 
         MouseArea {
-            id: clearMouseArea
+            id: alternateMouseArea
             width: 36
             height: 36
 
@@ -41,18 +46,18 @@ WrapperRectangle {
             acceptedButtons: Qt.LeftButton
             hoverEnabled: true
 
-            onClicked: root.clearFunction()
+            onClicked: root.alternateFunction()
 
             Rectangle {
                 width: parent.width
                 height: parent.height
                 anchors.centerIn: parent
-                color: clearMouseArea.containsMouse ? clearMouseArea.pressed ? Appearance.colors.surfaceDark : Appearance.colors.surfacePressed : "transparent"
+                color: alternateMouseArea.containsMouse ? alternateMouseArea.pressed ? Appearance.colors.surfaceDark : Appearance.colors.surfacePressed : "transparent"
                 radius: Appearance.radii.full
             }
             
             IconImage {
-                source: Qt.resolvedUrl("/home/kaii/.config/quickshell/assets/clear_notifications.svg")
+                source: Qt.resolvedUrl(alternateActionIcon)
                 implicitSize: 28
                 anchors.centerIn: parent
             }
@@ -77,7 +82,7 @@ WrapperRectangle {
             }
             
             IconImage {
-                source: Qt.resolvedUrl("/home/kaii/.config/quickshell/assets/close.svg")
+                source: Qt.resolvedUrl("../assets/close.svg")
                 implicitSize: 24
                 anchors.centerIn: parent
             }

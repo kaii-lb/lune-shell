@@ -13,7 +13,7 @@ Scope {
 	id: root
 
 	required property var quicksettingsMenu
-    property string icon: "/home/kaii/.config/quickshell/assets/volume_mid.svg"
+    property string icon: "../assets/volume_mid.svg"
     property bool shouldShowOsd: false
     property double percent: 0.0
 

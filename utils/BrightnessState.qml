@@ -10,7 +10,7 @@ pragma ComponentBehavior: Bound
 
 Singleton {
     id: root
-    property string iconPath: "/home/kaii/.config/quickshell/assets/brightness_1.svg"
+    property string iconPath: "../assets/brightness_1.svg"
     property int percent: 50
 
     FileView {
@@ -21,34 +21,34 @@ Singleton {
         onFileChanged: this.reload()
 
         onTextChanged: {
-            root.percent = brightnessFile.text().trim();
+            root.percent = parseInt(brightnessFile.text().trim());
             root.iconPath = getBrightnessIcon(root.percent);
         }
         
         onLoaded: {
-            root.percent = brightnessFile.text().trim();
+            root.percent = parseInt(brightnessFile.text().trim());
             root.iconPath = getBrightnessIcon(root.percent);
         }
     }
 
     function getBrightnessIcon(brightness) {
         if (brightness < 20) {
-            return "/home/kaii/.config/quickshell/assets/brightness_1.svg"
+            return "../assets/brightness_1.svg"
         }
 
         if (brightness < 40) {
-            return "/home/kaii/.config/quickshell/assets/brightness_2.svg"
+            return "../assets/brightness_2.svg"
         }
 
         if (brightness < 60) {
-            return "/home/kaii/.config/quickshell/assets/brightness_3.svg"
+            return "../assets/brightness_3.svg"
         }
 
         if (brightness < 80) {
-            return "/home/kaii/.config/quickshell/assets/brightness_4.svg"
+            return "../assets/brightness_4.svg"
         }
 
-        return "/home/kaii/.config/quickshell/assets/brightness_5.svg"
+        return "../assets/brightness_5.svg"
     }
 
     Process {

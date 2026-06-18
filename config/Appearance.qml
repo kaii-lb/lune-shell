@@ -12,12 +12,15 @@ Singleton {
     readonly property Spacing spacing: Spacing {}
     readonly property Animations animations: Animations {}
 
+    readonly property string fontFamily: "Google Sans Flex Rounded"
+
     component Colors: QtObject {
         readonly property color primary: "#ACC7FF"
         readonly property color primaryPressed: "#ccddff"
         readonly property color primaryText: "#0F1417"
         readonly property color background: "#800F1417"
         readonly property color secondary: '#dad0ce'
+        readonly property color tertiary: "#ABFFAC"
         readonly property color surface: "#A01E333C"
         readonly property color surfaceLight: '#A046626e'
         readonly property color surfaceDark: "#A016262c"
@@ -27,6 +30,7 @@ Singleton {
     }
 
     component Radii: QtObject {
+        readonly property int small: 10
         readonly property int normal: 16
         readonly property int large: 32
         readonly property int full: 100
@@ -41,7 +45,7 @@ Singleton {
 
         readonly property int barHeight: 60
 
-        readonly property int barFontSize: 18
+        readonly property int barFontSize: 16
     }
 
     component Spacing: QtObject {
@@ -55,6 +59,12 @@ Singleton {
 
         readonly property list<real> expressive: [.38,.51,.34,1.45, 1, 1]
         readonly property list<real> expressiveEffects: [0.34, 0.80, 0.34, 1.00, 1, 1]
+
+        readonly property var expressiveEnter: NumberAnimation {
+            duration: 250
+            easing.type: Easing.BezierSpline
+            easing.bezierCurve: [.38,.51,.34,1.45, 1, 1]
+        }
 
         property QtObject elementMoveEnter: QtObject {
             property int duration: 400

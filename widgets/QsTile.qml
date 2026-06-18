@@ -16,6 +16,7 @@ WrapperMouseArea {
     required property var secondCommand
 
     property bool hasExtra: false
+    property bool expanded: false
 
     cursorShape: Qt.PointingHandCursor
     acceptedButtons: Qt.LeftButton
@@ -59,6 +60,7 @@ WrapperMouseArea {
                     color: Appearance.colors.primaryText
                     font.pointSize: 14
                     font.weight: Font.Bold
+                    font.family: Appearance.fontFamily
 
                     Layout.fillWidth: true
                     Layout.preferredWidth: 0
@@ -69,6 +71,7 @@ WrapperMouseArea {
                     text: summary
                     color: Appearance.colors.primaryText
                     font.pointSize: 11
+                    font.family: Appearance.fontFamily
                     Layout.fillWidth: true
                     Layout.preferredWidth: 0
                     elide: Text.ElideRight
@@ -80,16 +83,19 @@ WrapperMouseArea {
                 source: Qt.resolvedUrl("../assets/arrow_right.svg")
                 color: Appearance.colors.primaryText
                 size: 32
+                rotation: root.expanded ? 90 : 0
                 
                 Layout.alignment: Qt.AlignVCenter
 
                 MouseArea {
                     visible: root.hasExtra
-                    cursorShape: Qt.PointingHandCursor
-                    acceptedButtons: Qt.LeftButton
+                    cursorShape: active ? Qt.PointingHandCursor : Qt.ArrowCursor
+                    acceptedButtons: active ? Qt.LeftButton : Qt.NoButton
                     anchors.fill: parent
 
-                    onClicked: root.secondCommand()
+                    onClicked: {
+                        root.secondCommand()
+                    }
                 }
             }
         }
